@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>GACS – Skala Głodu Hazardowego</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 850px; margin: 40px auto; line-height: 1.6; }
+    h1 { font-size: 24px; color: #333; }
+    p { margin-bottom: 1em; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    select { width: 100%; padding: 6px; margin-top: 5px; }
+    button { padding: 10px 20px; font-size: 16px; margin-top: 20px; }
+    #result { margin-top: 30px; font-size: 20px; font-weight: bold; color: #006400; }
+  </style>
+</head>
+<body>
+  <h1>GACS – Skala Głodu Hazardowego</h1>
+  <p>Proszę zaznacz, w jakim stopniu zgadzasz się z każdym zdaniem. Odpowiadaj zgodnie z tym, co czujesz w tej chwili.</p>
+  <p><strong>Skala:</strong> 1 – zdecydowanie nie zgadzam się, 2 – nie zgadzam się w średnim stopniu, 3 – nie zgadzam się w małym stopniu, 4 – ani nie zgadzam się, ani zgadzam, 5 – zgadzam się w małym stopniu, 6 – zgadzam się w średnim stopniu, 7 – zdecydowanie zgadzam się.</p>
+  <form id="gacsForm">
+<label for="q1">1. Gdybym miał(a) teraz okazję przystąpienia do gry hazardowej, to prawdopodobnie bym to zrobił(a).</label>
+<select name="q1" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q2">2. Gdybym teraz brał(a) udział w grze hazardowej, mógłbym(mogłabym) jaśniej myśleć.</label>
+<select name="q2" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q3">3. Muszę zagrać teraz w grę hazardową.</label>
+<select name="q3" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q4">4. Odczuwam teraz ogromną ochotę udziału w grze hazardowej.</label>
+<select name="q4" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q5">5. Mógłbym(mogłabym) lepiej kontrolować różne sprawy w tym momencie, gdybym mógł(mogła) wziąć udział w grze hazardowej.</label>
+<select name="q5" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q6">6. Mam teraz wielką ochotę do wzięcia udziału w grze hazardowej.</label>
+<select name="q6" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q7">7. Dzięki grze hazardowej czułbym(czułabym) się mniej przygnębiony(a).</label>
+<select name="q7" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q8">8. Udział w grze hazardowej w tej chwili sprawiłby mi przyjemność.</label>
+<select name="q8" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+<label for="q9">9. Gra hazardowa byłaby teraz dobrą zabawą.</label>
+<select name="q9" required>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+<option value="6">6</option>
+<option value="7">7</option>
+</select>
+
+    <button type="button" onclick="calculateScore()">Pokaż wynik</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    function calculateScore() {
+      let form = document.getElementById('gacsForm');
+      let total = 0;
+      for (let i = 0; i < form.elements.length; i++) {
+        if (form.elements[i].tagName === "SELECT") {
+          total += parseInt(form.elements[i].value);
+        }
+      }
+      document.getElementById('result').innerText = "Twój wynik GACS: " + total + " punktów.";
+    }
+  </script>
+</body>
+</html>
